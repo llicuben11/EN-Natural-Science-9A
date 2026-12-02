@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work, Power and Machines – Unit review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FDFDF8; --ink:#1D2B45; --ink2:#4B5974; --soft:#8A96AB; --line:#D9E0EA;
+  --margin:#E9A3A3; --hi:#FFE66B; --sticky:#FFF4A8;
+  --in:#2563A8; --out:#E07B22; --mv:#2F8F5B; --bad:#C63D2F;
+  --in-bg:#E6EFF9; --out-bg:#FCEEDF; --mv-bg:#E4F3EA; --bad-bg:#FBE7E4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:'Lexend',system-ui,Arial,sans-serif;font-size:17px;line-height:1.6;
+  background-color:var(--paper);
+  background-image:linear-gradient(rgba(37,99,168,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,168,.07) 1px,transparent 1px);
+  background-size:26px 26px}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}
+h3{font-size:20px;margin:26px 0 6px}
+p{margin:.5em 0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+.hand{font-family:'Kalam',cursive}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--ink)}
+.top{display:flex;align-items:center;gap:16px;max-width:1200px;margin:0 auto;padding:10px 18px;flex-wrap:wrap}
+.title{display:flex;flex-direction:column;line-height:1.15;margin-right:auto}
+.title b{font-size:18px}
+.title small{color:var(--ink2);font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:2px solid transparent;background:none;padding:6px 14px;border-radius:10px;font-weight:600;cursor:pointer;color:var(--ink2)}
+.tab:hover{color:var(--ink);border-color:var(--line)}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+
+/* layout */
+.shell{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 64px)}
+main,aside{min-width:0}
+aside{border-right:2px solid var(--margin);padding:26px 16px 40px 18px}
+aside ol{list-style:none;margin:0;padding:0;position:sticky;top:90px}
+aside li button{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:7px 8px;border-radius:8px;cursor:pointer;color:var(--ink2);font-size:15px}
+aside li button:hover{background:rgba(29,43,69,.05);color:var(--ink)}
+aside li button[aria-current=true]{color:var(--ink);font-weight:600;background:linear-gradient(transparent 52%,var(--hi) 52%)}
+aside li .n{font-family:Kalam;color:var(--soft);min-width:18px}
+aside li .tick{margin-left:auto;color:var(--mv);font-weight:700}
+main{padding:30px clamp(18px,4vw,56px) 70px}
+.page{display:none;max-width:780px}
+.page.on{display:block}
+.lead{font-size:19px;color:var(--ink2);max-width:680px}
+
+/* paper bits */
+.note{font-family:Kalam;color:var(--in);font-size:19px;line-height:1.35}
+mark{background:linear-gradient(transparent 50%,var(--hi) 50%);color:inherit;padding:0 2px}
+.sticky{background:var(--sticky);padding:16px 20px;margin:22px 0;border-radius:3px 3px 14px 3px;box-shadow:2px 3px 0 rgba(29,43,69,.12);transform:rotate(-.4deg);position:relative}
+.sticky::before{content:"";position:absolute;top:-10px;left:40px;width:70px;height:20px;background:rgba(255,255,255,.65);border:1px solid rgba(0,0,0,.06);transform:rotate(-3deg)}
+.sticky b.h{font-family:Kalam;font-size:21px;display:block;margin-bottom:2px}
+.box{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:18px 20px;margin:18px 0}
+.box.thin{border-width:1.5px;border-color:var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.formula{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;border:2px solid var(--ink);border-radius:8px;background:#fff;padding:10px 18px;font-size:20px;font-weight:600;margin:10px 0}
+.formula .u{font-family:Kalam;font-weight:400;font-size:16px;color:var(--ink2)}
+.frac{display:inline-grid;text-align:center;vertical-align:middle}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 6px}
+.frac>span:last-child{padding:0 6px}
+.c-in{color:var(--in)}.c-out{color:var(--out)}.c-mv{color:var(--mv)}.c-bad{color:var(--bad)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin:6px 0}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+figure{margin:12px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-family:Kalam;color:var(--ink2);font-size:17px;line-height:1.3;margin-top:2px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:14px;background:#fff}
+.goals{list-style:none;padding:0}
+.goals li{padding:8px 0 8px 34px;position:relative;border-bottom:1px dashed var(--line)}
+.goals li::before{content:"";position:absolute;left:4px;top:13px;width:16px;height:16px;border:2px solid var(--ink);border-radius:4px;background:#fff}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:16px}
+th,td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#F2F5F9}
+
+/* controls */
+.btn{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:8px 16px;font-weight:600;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.small{padding:4px 11px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:2px 2px 0 var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctrl{display:grid;grid-template-columns:150px 1fr 90px;gap:12px;align-items:center;margin:8px 0}
+.ctrl label{font-weight:500;font-size:15px}
+.ctrl output{font-weight:700;text-align:right}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:6px 14px;cursor:pointer;font-weight:600}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.readout div{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.readout small{display:block;color:var(--ink2);font-size:13px}
+.readout b{font-size:22px}
+.say{font-family:Kalam;font-size:19px;line-height:1.35;border-left:4px solid var(--hi);padding:4px 0 4px 14px;margin:10px 0;min-height:2.6em}
+.navbtns{display:flex;justify-content:space-between;gap:10px;margin-top:40px;padding-top:18px;border-top:2px dashed var(--line)}
+details{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+
+/* quiz */
+.quiz .q{font-size:19px;font-weight:600;margin:8px 0 12px}
+.quiz .opts{display:grid;gap:8px}
+.quiz .opts.inline{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.opt{border:2px solid var(--ink);border-radius:10px;padding:10px 14px;background:#fff;text-align:left;cursor:pointer;font-weight:500}
+.opt:hover{background:#F4F7FB}
+.opt.right{background:var(--mv-bg);border-color:var(--mv)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:12px;padding:10px 14px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--mv-bg)}
+.fb.bad{background:var(--bad-bg)}
+.fb.tip{background:var(--sticky)}
+.qmeta{display:flex;justify-content:space-between;color:var(--ink2);font-size:14px;margin-bottom:4px}
+.bar{height:8px;background:#E8EDF3;border-radius:4px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--mv);width:0;transition:width .3s}
+.scene{font-size:34px;line-height:1}
+.end{text-align:center;padding:20px}
+.end .big{font-size:44px;font-weight:700}
+
+/* word bank */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}
+.word{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}
+.word b{font-size:18px}
+.word p{margin:4px 0 0;font-size:15px;color:var(--ink2);line-height:1.45}
+.word .vi{font-family:Kalam;color:var(--out);font-size:17px;display:none}
+.show-vi .word .vi{display:block}
+.word .spk{position:absolute;top:8px;right:8px;border:0;background:none;cursor:pointer;font-size:18px;padding:4px}
+.mathq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.mathq input{width:140px;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:18px}
+
+/* game */
+.gamehead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.stars{font-size:22px;letter-spacing:2px;color:#E0A800}
+.levels{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.levels button{width:40px;height:40px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-weight:700;cursor:pointer;position:relative}
+.levels button[aria-current=true]{background:var(--ink);color:#fff}
+.levels button.won::after{content:"★";position:absolute;top:-9px;right:-7px;font-size:14px;color:#E0A800}
+.levels button[disabled]{opacity:.35;cursor:not-allowed}
+.job{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:16px 18px;margin:12px 0}
+.job .facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.job .facts span{background:#F2F5F9;border-radius:8px;padding:3px 10px;font-size:15px}
+.meter{height:14px;border-radius:7px;background:#E8EDF3;position:relative;overflow:hidden;margin:6px 0}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--in);transition:width .2s}
+.meter.over i{background:var(--bad)}
+.meter::after{content:"";position:absolute;left:80%;top:0;bottom:0;width:3px;background:var(--ink)}
+.lift{transition:transform 1.4s ease-in-out}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  aside{border-right:0;border-bottom:2px solid var(--margin);padding:10px 12px}
+  aside ol{position:static;display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}
+  aside li button{white-space:nowrap}
+  .two,.three{grid-template-columns:1fr}
+  .ctrl{grid-template-columns:1fr 70px}
+  .ctrl label{grid-column:1/-1;margin-bottom:-8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{header,aside,.navbtns{display:none}.page{display:block!important;page-break-after:always}.shell{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="title"><b>Work, Power and Machines</b><small>True North School – Natural Science, Chapter 14</small></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-view="learn" aria-selected="true">Learn</button>
+      <button class="tab" role="tab" data-view="lab" aria-selected="false">Try it</button>
+      <button class="tab" role="tab" data-view="practice" aria-selected="false">Practice</button>
+      <button class="tab" role="tab" data-view="game" aria-selected="false">Game</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<aside><ol id="toc"></ol></aside>
+<main id="main">
+
+<!-- ===================== LEARN ===================== -->
+<section class="page" data-view="learn" data-title="Start here">
+  <h1 style="font-size:clamp(34px,6vw,56px);margin-bottom:10px">Why is a ramp easier?</h1>
+  <p class="lead">You need to put a 600 N box on a truck that is 1 m high. Lifting it is hard. Pushing it up a ramp is easier. Move the slider and see why.</p>
+  <figure id="heroFig"></figure>
+  <div class="ctrl"><label for="heroL">Ramp length</label><input type="range" id="heroL" min="1.5" max="6" step="0.5" value="2"><output id="heroLo"></output></div>
+  <div class="readout">
+    <div><small>Push you need</small><b class="c-in" id="heroF"></b></div>
+    <div><small>Distance you push</small><b id="heroD"></b></div>
+    <div><small>Work you do (push × distance)</small><b id="heroW"></b></div>
+  </div>
+  <p class="say" id="heroSay"></p>
+
+  <h3>After this unit, I can…</h3>
+  <ul class="goals">
+    <li>say when a force does <b>work</b> and when it does not.</li>
+    <li>find work and power with numbers: <b>W = F × d</b> and <b>P = W ÷ t</b>.</li>
+    <li>explain how a machine makes work easier.</li>
+    <li>find mechanical advantage and efficiency.</li>
+    <li>name the six simple machines and give examples.</li>
+  </ul>
+
+  <div class="sticky"><b class="h">How to use this page</b>
+    Read the <b>Learn</b> pages first. Then play with the models in <b>Try it</b>. Check yourself in <b>Practice</b>. Finish with the <b>Game</b>. Your progress is saved on this computer.</div>
+
+  <p class="legend"><span><i style="background:var(--in)"></i>blue = force you put in (input)</span><span><i style="background:var(--out)"></i>orange = force the machine gives (output)</span><span><i style="background:var(--mv)"></i>green = movement</span></p>
+</section>
+
+<section class="page" data-view="learn" data-title="What is work?">
+  <h2>What is work?</h2>
+  <p class="lead">In everyday English, homework is “work”. In science, work means something different.</p>
+  <div class="sticky"><b class="h">Remember</b>Work is done when a <mark>force moves an object</mark>, and the force acts in the <mark>same direction</mark> as the movement.</div>
+
+  <h3>No movement, no work</h3>
+  <div class="two">
+    <figure data-fig="lifter"></figure>
+    <div>
+      <p>The man holds a heavy barbell over his head. It is very hard! But the barbell <b>does not move</b>.</p>
+      <p>So at this moment he does <b>no work</b> on the barbell.</p>
+      <p class="note">But when he lifted it up from the floor, he did work, because the barbell moved up.</p>
+    </div>
+  </div>
+
+  <h3>Direction is important</h3>
+  <p>Look at three ways to move a suitcase. The suitcase always moves to the right.</p>
+  <div class="three">
+    <figure data-fig="case0"><figcaption>A. Pull to the right. <b>All</b> of the force does work.</figcaption></figure>
+    <figure data-fig="case40"><figcaption>B. Pull up and to the right. Only the <b>part to the right</b> does work.</figcaption></figure>
+    <figure data-fig="case90"><figcaption>C. Lift straight up. The lifting force does <b>no work</b>.</figcaption></figure>
+  </div>
+
+  <h3>How to find work</h3>
+  <div class="formula">Work = Force × Distance <span class="u">J = N × m</span></div>
+  <p>Force is in <b>newtons (N)</b>. Distance is in <b>metres (m)</b>. Work is in <b>joules (J)</b>.</p>
+  <p><b>1 joule</b> = a force of 1 N moves an object 1 m.</p>
+  <div class="box thin">
+    <b>Example.</b> A weight lifter lifts a 1600 N barbell up 2.0 m.
+    <ol class="steps">
+      <li>Write what you know: F = 1600 N, d = 2.0 m</li>
+      <li>Write the formula: W = F × d</li>
+      <li>Put in the numbers: W = 1600 N × 2.0 m</li>
+      <li>Answer with a unit: <b>W = 3200 J</b></li>
+    </ol>
+  </div>
+  <details><summary>Quick check: You push a wall for 1 minute. It does not move. Do you do work?</summary>No. You use a force, but the wall does not move. No movement = no work.</details>
+  <details><summary>Quick check: You carry a box and walk across a flat room. Does your lifting force do work on the box?</summary>No. Your force goes <b>up</b>, but the box moves <b>sideways</b>. The force and the movement are not in the same direction.</details>
+</section>
+
+<section class="page" data-view="learn" data-title="Power">
+  <h2>Power: how fast you work</h2>
+  <p class="lead">Two people can do the same work. The one who finishes faster has more power.</p>
+  <div class="two">
+    <div class="box thin"><p class="scene">🧑‍🔧 🪣</p><b>Shovel</b><p>A person clears the snow in 2 hours. Slow. Less power.</p></div>
+    <div class="box thin"><p class="scene">🚜 ❄️</p><b>Snow blower</b><p>The machine clears the same snow in 15 minutes. Fast. More power.</p></div>
+  </div>
+  <div class="sticky"><b class="h">Remember</b>Power is the <mark>rate of doing work</mark>. More work in the same time, or the same work in less time, means more power.</div>
+  <div class="formula">Power = <span class="frac"><span>Work</span><span>Time</span></span> <span class="u">W = J ÷ s</span></div>
+  <p>Work is in joules (J). Time is in seconds (s). Power is in <b>watts (W)</b>. 1 watt = 1 joule every second.</p>
+  <p class="note">A 40 W light bulb uses 40 joules every second.</p>
+  <div class="box thin">
+    <b>Example.</b> You use 72 N to lift a box 1.0 m in 2.0 s. What is the power?
+    <ol class="steps">
+      <li>First find the work: W = 72 N × 1.0 m = 72 J</li>
+      <li>Power = Work ÷ Time = 72 J ÷ 2.0 s</li>
+      <li><b>Power = 36 W</b></li>
+    </ol>
+  </div>
+  <h3>Horsepower</h3>
+  <p>Another unit of power is the <b>horsepower (hp)</b>. James Watt used it to compare his steam engines with horses.</p>
+  <div class="formula">1 hp ≈ 746 W</div>
+  <details><summary>Quick check: Do these two cars do the same work to climb the same hill? They have the same weight, but car B has twice the power.</summary>Yes, they do the <b>same work</b> (same weight, same height). Car B gets to the top <b>faster</b> because it has more power.</details>
+</section>
+
+<section class="page" data-view="learn" data-title="Machines">
+  <h2>Machines make work easier</h2>
+  <p class="lead">A <b>machine</b> is a tool that changes a force. It does not give you free work. It makes the job <i>easier</i>.</p>
+  <p>A machine can change:</p>
+  <div class="three">
+    <div class="box thin"><b>the size of the force</b><p>A car jack lets you lift a car with a small push.</p></div>
+    <div class="box thin"><b>the distance</b><p>An oar: your hands move a little, the end in the water moves a lot.</p></div>
+    <div class="box thin"><b>the direction</b><p>An oar: you pull back, the other end pushes forward.</p></div>
+  </div>
+  <h3>There is always a trade-off</h3>
+  <table>
+    <tr><th>The force <u>you</u> need is…</th><th>Your hands move…</th><th>What you get</th><th>Example</th></tr>
+    <tr><td class="c-in"><b>smaller</b> than the load</td><td>a <b>longer</b> distance</td><td>an easier push</td><td>car jack, ramp, long screwdriver</td></tr>
+    <tr><td class="c-out"><b>bigger</b> (you push harder)</td><td>a <b>shorter</b> distance</td><td>the object moves <b>farther and faster</b></td><td>oar, broom, baseball bat</td></tr>
+  </table>
+  <p class="note">Small force × long distance, or big force × short distance. You can’t win both!</p>
+
+  <h3>Work in and work out</h3>
+  <table>
+    <tr><th></th><th>Input (you → machine)</th><th>Output (machine → object)</th></tr>
+    <tr><td>Force</td><td class="c-in">input force</td><td class="c-out">output force</td></tr>
+    <tr><td>Distance</td><td class="c-in">input distance</td><td class="c-out">output distance</td></tr>
+    <tr><td>Work</td><td class="c-in">work input = input force × input distance</td><td class="c-out">work output = output force × output distance</td></tr>
+  </table>
+  <div class="sticky"><b class="h">Remember</b>Because of <mark>friction</mark>, the work output is always <mark>a little less</mark> than the work input. You can never get more work out of a machine than you put in.</div>
+  <details><summary>Quick check: You do 200 J of work on the oars. How much work do the oars do on the water?</summary>A little <b>less than 200 J</b>. Some of the work is used to fight friction.</details>
+</section>
+
+<section class="page" data-view="learn" data-title="Mechanical advantage">
+  <h2>Mechanical advantage and efficiency</h2>
+  <p class="lead">Mechanical advantage (MA) tells you <b>how many times</b> a machine makes your force bigger.</p>
+  <p class="note">A nutcracker with MA = 7 turns your 10 N squeeze into a 70 N push on the nut.</p>
+
+  <h3>Two kinds of mechanical advantage</h3>
+  <div class="two">
+    <div class="box">
+      <b>Actual MA (AMA)</b> – what you <i>measure</i>. Friction is included.
+      <div class="formula">AMA = <span class="frac"><span class="c-out">Output force</span><span class="c-in">Input force</span></span></div>
+    </div>
+    <div class="box">
+      <b>Ideal MA (IMA)</b> – the MA if there were <i>no friction</i>.
+      <div class="formula">IMA = <span class="frac"><span class="c-in">Input distance</span><span class="c-out">Output distance</span></span></div>
+    </div>
+  </div>
+  <div class="sticky"><b class="h">Remember</b>Friction is always there, so <mark>AMA is always less than IMA</mark>.</div>
+  <p><b>What does the number mean?</b> Compare the force <span class="c-out">the machine gives</span> with the force <span class="c-in">you put in</span>.</p>
+  <table>
+    <tr><th>MA</th><th>Force out vs. force in</th><th>So you…</th><th>Example</th></tr>
+    <tr><td><b>more than 1</b></td><td><span class="c-out">out</span> is bigger than <span class="c-in">in</span></td><td>push <b>less</b>, but move farther</td><td>ramp, car jack</td></tr>
+    <tr><td><b>equal to 1</b></td><td><span class="c-out">out</span> = <span class="c-in">in</span></td><td>push the same; only the direction changes</td><td>flagpole pulley</td></tr>
+    <tr><td><b>less than 1</b></td><td><span class="c-out">out</span> is smaller than <span class="c-in">in</span></td><td>push <b>more</b>, but the object moves farther and faster</td><td>broom, baseball bat</td></tr>
+  </table>
+  <p class="note">MA = 2 means: you push with 100 N, the machine pushes with 200 N.</p>
+  <div class="box thin">
+    <b>Example.</b> A woman drives her car 1.8 m along a ramp to lift it 0.3 m. What is the IMA?
+    <ol class="steps">
+      <li>Input distance = how far the car moves <b>along</b> the ramp = 1.8 m. Output distance = how high the car goes <b>up</b> = 0.3 m.</li>
+      <li>IMA = 1.8 m ÷ 0.3 m</li>
+      <li><b>IMA = 6</b> (no unit – the metres cancel)</li>
+    </ol>
+  </div>
+
+  <h3>Efficiency</h3>
+  <p>Efficiency tells you how much of the work you put in becomes useful work out.</p>
+  <div class="formula">Efficiency = <span class="frac"><span class="c-out">Work output</span><span class="c-in">Work input</span></span> × 100%</div>
+  <p>Because of friction, efficiency is always <b>less than 100%</b>. To make a machine more efficient, <b>reduce friction</b>: use oil or grease, roller bearings, smooth surfaces, or a streamlined shape.</p>
+  <div class="box thin">
+    <b>Example.</b> A machine uses 1000 J and gives 800 J of useful work.
+    <p>Efficiency = 800 J ÷ 1000 J × 100% = <b>80%</b></p>
+  </div>
+  <details><summary>Quick check: Two ramps look the same. One is smooth, one is rough. Which has the bigger AMA?</summary>The <b>smooth</b> ramp. The rough ramp has more friction, so you need a bigger input force, and the AMA is smaller.</details>
+</section>
+
+<section class="page" data-view="learn" data-title="Levers">
+  <h2>Simple machine 1: the lever</h2>
+  <p class="lead">There are <b>six simple machines</b>: lever, wheel and axle, inclined plane, wedge, screw and pulley. Let’s start with the lever.</p>
+  <p>A <b>lever</b> is a stiff bar that turns around a fixed point. The fixed point is the <b>fulcrum</b>.</p>
+  <ul>
+    <li><b class="c-in">Input arm</b> = distance from the input force to the fulcrum.</li>
+    <li><b class="c-out">Output arm</b> = distance from the output force to the fulcrum.</li>
+  </ul>
+  <div class="formula">IMA of a lever = <span class="frac"><span class="c-in">Input arm</span><span class="c-out">Output arm</span></span></div>
+
+  <h3>Three classes of levers</h3>
+  <p>Look at what is <b>in the middle</b>. “Middle” means <b>between the other two</b> – not always the exact centre.</p>
+  <figure data-fig="lev1"><figcaption><b>First class</b> – the fulcrum is in the middle. MA can be more than 1, equal to 1, or less than 1. Examples: seesaw, scissors, screwdriver opening a paint can.</figcaption></figure>
+  <figure data-fig="lev2"><figcaption><b>Second class</b> – the load (output) is in the middle. MA is always more than 1. Examples: wheelbarrow, nutcracker, bottle opener.</figcaption></figure>
+  <figure data-fig="lev3"><figcaption><b>Third class</b> – your force (input) is between the fulcrum and the load, often close to the fulcrum. MA is always less than 1, but the end moves far and fast. Examples: broom, baseball bat, hockey stick, golf club.</figcaption></figure>
+  <div class="sticky"><b class="h">Memory trick: 1-2-3, F-L-I</b>What is between the other two? <b>1st</b> = <b>F</b>ulcrum, <b>2nd</b> = <b>L</b>oad, <b>3rd</b> = <b>I</b>nput force.</div>
+  <details><summary>Quick check: Which needs less force to open a paint can – a long screwdriver or a short one?</summary>The <b>long</b> one. It has a longer input arm, so the IMA is bigger and you need less force.</details>
+</section>
+
+<section class="page" data-view="learn" data-title="Wheel, ramp, wedge, screw">
+  <h2>Four more simple machines</h2>
+
+  <h3>Wheel and axle</h3>
+  <div class="two">
+    <figure data-fig="wheel"></figure>
+    <div>
+      <p>Two circles of different sizes that turn <b>together</b>. The big one is the <b>wheel</b>, the small one is the <b>axle</b>.</p>
+      <div class="formula" style="font-size:17px">IMA = <span class="frac"><span>radius where input force acts</span><span>radius where output force acts</span></span></div>
+      <p>Examples: steering wheel, screwdriver handle, doorknob. You turn the big part, so MA &gt; 1.</p>
+    </div>
+  </div>
+
+  <h3>Inclined plane (ramp)</h3>
+  <figure data-fig="ramp"></figure>
+  <p>A sloping surface. You move the object along a <b>longer</b> path, so you need a <b>smaller</b> force.</p>
+  <div class="formula">IMA = <span class="frac"><span class="c-in">length of ramp</span><span class="c-out">height of ramp</span></span></div>
+  <p>Example: a ramp 6 m long and 1 m high has IMA = 6 ÷ 1 = 6. Winding mountain roads and wheelchair ramps are inclined planes too.</p>
+
+  <h3>Wedge</h3>
+  <div class="two">
+    <figure data-fig="wedge"></figure>
+    <div>
+      <p>A <b>V-shape</b>: two inclined planes back to back. A wedge <b>moves</b> into something and pushes it apart.</p>
+      <p>A <b>thin</b> wedge has a bigger IMA than a thick wedge of the same length.</p>
+      <p>Examples: axe, knife, zipper.</p>
+    </div>
+  </div>
+
+  <h3>Screw</h3>
+  <div class="two">
+    <figure data-fig="screw"></figure>
+    <div>
+      <p>An <b>inclined plane wrapped around a cylinder</b>.</p>
+      <p>Threads <b>close together</b> → bigger IMA → less force, but more turns.</p>
+      <p>Threads <b>far apart</b> → fewer turns, but you need more force.</p>
+      <p>Examples: screws, bolts, nuts, jar lids.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-view="learn" data-title="Pulleys">
+  <h2>Simple machine 6: the pulley</h2>
+  <p class="lead">A <b>pulley</b> is a rope in the groove of a wheel. It can change the size of the force, the direction, or both.</p>
+  <div class="formula">IMA of a pulley = number of rope parts that hold the load</div>
+  <div class="three">
+    <figure data-fig="pul1"><figcaption><b>Fixed pulley</b>. IMA = 1. Changes only the direction: pull down, load goes up. Flagpole, window blinds.</figcaption></figure>
+    <figure data-fig="pul2"><figcaption><b>Movable pulley</b>. IMA = 2. Moves with the load. Half the force, but you pull twice as much rope.</figcaption></figure>
+    <figure data-fig="pul4"><figcaption><b>Pulley system</b>. Fixed + movable pulleys. Here 4 ropes hold the load: IMA = 4.</figcaption></figure>
+  </div>
+  <p class="note">Count the ropes that go up from the load. That number is the IMA.</p>
+
+  <h3>Compound machines</h3>
+  <p>A <b>compound machine</b> is two or more simple machines working together. The output of one machine is the input of the next.</p>
+  <table>
+    <tr><th>Machine</th><th>Simple machines inside</th></tr>
+    <tr><td>Scissors</td><td>two levers (blades + handles) and two wedges (sharp edges)</td></tr>
+    <tr><td>Bicycle</td><td>wheel and axle (pedals, wheels), levers, chain and gears</td></tr>
+    <tr><td>Watch</td><td>many gears; each gear works like a lever that turns the next one</td></tr>
+    <tr><td>Elevator</td><td>a pulley (sheave) with steel cables and a counterweight</td></tr>
+  </table>
+  <details><summary>Quick check: A bicycle’s pedals move 0.25 m and the back wheel moves 1.0 m. What is the IMA? Why is that useful?</summary>IMA = 0.25 ÷ 1.0 = <b>0.25</b>. It is less than 1, so you push harder, but the wheel moves farther and faster. That helps you go fast.</details>
+</section>
+
+<section class="page" data-view="learn" data-title="Word bank">
+  <h2>Word bank</h2>
+  <p class="lead">Tap 🔊 to hear a word. Tap the button to see the Vietnamese meaning.</p>
+  <div class="row"><button class="btn small" id="viToggle" aria-pressed="false">Show Vietnamese</button></div>
+  <div class="words" id="words"></div>
+</section>
+
+<section class="page" data-view="learn" data-title="Summary">
+  <h2>One-page summary</h2>
+  <p class="lead">Print this page or copy it into your notebook.</p>
+  <table>
+    <tr><th>Idea</th><th>Formula</th><th>Unit</th></tr>
+    <tr><td>Work</td><td>W = F × d</td><td>joule (J)</td></tr>
+    <tr><td>Power</td><td>P = W ÷ t</td><td>watt (W); 1 hp ≈ 746 W</td></tr>
+    <tr><td>Actual mechanical advantage</td><td>AMA = output force ÷ input force</td><td>no unit</td></tr>
+    <tr><td>Ideal mechanical advantage</td><td>IMA = input distance ÷ output distance</td><td>no unit</td></tr>
+    <tr><td>Efficiency</td><td>work output ÷ work input × 100%</td><td>%</td></tr>
+  </table>
+  <h3>IMA of each simple machine</h3>
+  <table>
+    <tr><th>Machine</th><th>IMA</th><th>Example</th></tr>
+    <tr><td>Lever</td><td>input arm ÷ output arm</td><td>seesaw, wheelbarrow, broom</td></tr>
+    <tr><td>Wheel and axle</td><td>input radius ÷ output radius</td><td>steering wheel, doorknob</td></tr>
+    <tr><td>Inclined plane</td><td>length ÷ height</td><td>ramp, mountain road</td></tr>
+    <tr><td>Wedge</td><td>thinner = bigger IMA</td><td>axe, knife, zipper</td></tr>
+    <tr><td>Screw</td><td>threads closer = bigger IMA</td><td>screw, bolt, jar lid</td></tr>
+    <tr><td>Pulley</td><td>number of ropes holding the load</td><td>flagpole, crane</td></tr>
+  </table>
+  <div class="sticky"><b class="h">Three big ideas</b>
+    1. No movement in the direction of the force = no work.<br>
+    2. A machine makes work easier, not smaller. Less force means more distance.<br>
+    3. Friction is everywhere: AMA &lt; IMA, and efficiency &lt; 100%.</div>
+</section>
+
+<!-- ===================== LAB ===================== -->
+<section class="page" data-view="lab" data-title="Work detector">
+  <h2>Work detector</h2>
+  <p class="lead">Pull the suitcase. Change the angle of your pull. Which part of your force does work?</p>
+  <figure id="s1fig"></figure>
+  <div class="ctrl"><label for="s1a">Angle of pull</label><input type="range" id="s1a" min="0" max="90" step="5" value="30"><output id="s1ao"></output></div>
+  <div class="ctrl"><label for="s1f">Your force</label><input type="range" id="s1f" min="10" max="100" step="5" value="60"><output id="s1fo"></output></div>
+  <div class="ctrl"><label for="s1d">Distance moved</label><input type="range" id="s1d" min="1" max="10" step="1" value="5"><output id="s1do"></output></div>
+  <div class="row"><label><input type="checkbox" id="s1stuck"> The suitcase is stuck (it does not move)</label></div>
+  <div class="readout">
+    <div><small>Useful part of your force</small><b class="c-in" id="s1u"></b></div>
+    <div><small>Work on the suitcase</small><b id="s1w"></b></div>
+  </div>
+  <p class="say" id="s1say"></p>
+  <p class="note">Try: 0° and 90°. Then tick “stuck”.</p>
+</section>
+
+<section class="page" data-view="lab" data-title="Power meter">
+  <h2>Power meter</h2>
+  <p class="lead">Lift a box onto a shelf. Do it fast, then do it slowly. The work is the same, but the power changes.</p>
+  <figure id="s2fig"></figure>
+  <div class="ctrl"><label for="s2f">Weight of box</label><input type="range" id="s2f" min="20" max="400" step="10" value="200"><output id="s2fo"></output></div>
+  <div class="ctrl"><label for="s2h">Height of shelf</label><input type="range" id="s2h" min="0.5" max="2" step="0.1" value="1.5"><output id="s2ho"></output></div>
+  <div class="ctrl"><label for="s2t">Time</label><input type="range" id="s2t" min="0.5" max="10" step="0.5" value="1"><output id="s2to"></output></div>
+  <div class="readout">
+    <div><small>Work = F × d</small><b id="s2w"></b></div>
+    <div><small>Power = W ÷ t</small><b class="c-in" id="s2p"></b></div>
+    <div><small>In horsepower</small><b id="s2hp"></b></div>
+  </div>
+  <div class="row"><button class="btn" id="s2go">Lift the box</button></div>
+  <p class="say" id="s2say"></p>
+</section>
+
+<section class="page" data-view="lab" data-title="Lever lab">
+  <h2>Lever lab</h2>
+  <p class="lead">The load is 600 N. Choose a class of lever and move the slider. How much force do you need?</p>
+  <div class="row"><span>Class:</span><div class="seg" id="s3cls"><button aria-pressed="true" data-v="1">1st</button><button aria-pressed="false" data-v="2">2nd</button><button aria-pressed="false" data-v="3">3rd</button></div></div>
+  <figure id="s3fig"></figure>
+  <div class="ctrl"><label for="s3in" id="s3inl">Input arm</label><input type="range" id="s3in" min="0.2" max="2" step="0.1" value="1.2"><output id="s3ino"></output></div>
+  <div class="ctrl"><label for="s3out">Output arm</label><input type="range" id="s3out" min="0.2" max="2" step="0.1" value="0.4"><output id="s3outo"></output></div>
+  <div class="readout">
+    <div><small>IMA = input arm ÷ output arm</small><b id="s3ima"></b></div>
+    <div><small>Force you need</small><b class="c-in" id="s3fin"></b></div>
+  </div>
+  <p class="say" id="s3say"></p>
+</section>
+
+<section class="page" data-view="lab" data-title="Pulley lab">
+  <h2>Pulley lab</h2>
+  <p class="lead">Lift a 400 N load up 1 m. Add more rope parts. What happens to your force and to the rope you pull?</p>
+  <div class="row"><span>Ropes holding the load:</span><div class="seg" id="s4n"><button aria-pressed="true" data-v="1">1</button><button aria-pressed="false" data-v="2">2</button><button aria-pressed="false" data-v="3">3</button><button aria-pressed="false" data-v="4">4</button></div></div>
+  <figure id="s4fig" style="max-width:380px"></figure>
+  <div class="readout">
+    <div><small>IMA</small><b id="s4ima"></b></div>
+    <div><small>Force you need</small><b class="c-in" id="s4f"></b></div>
+    <div><small>Rope you pull</small><b id="s4d"></b></div>
+    <div><small>Work you do</small><b id="s4w"></b></div>
+  </div>
+  <p class="say" id="s4say"></p>
+</section>
+
+<section class="page" data-view="lab" data-title="Ramp lab">
+  <h2>Ramp lab with friction</h2>
+  <p class="lead">Push a 600 N box up a ramp. Change the length, the height and the surface. Watch AMA, IMA and efficiency.</p>
+  <figure id="s5fig"></figure>
+  <div class="ctrl"><label for="s5L">Ramp length</label><input type="range" id="s5L" min="1" max="8" step="0.5" value="4"><output id="s5Lo"></output></div>
+  <div class="ctrl"><label for="s5h">Ramp height</label><input type="range" id="s5h" min="0.5" max="2" step="0.1" value="1"><output id="s5ho"></output></div>
+  <div class="row"><span>Surface:</span><div class="seg" id="s5s"><button aria-pressed="true" data-v="0">Ice</button><button aria-pressed="false" data-v="1">Wood</button><button aria-pressed="false" data-v="2">Carpet</button></div></div>
+  <div class="readout">
+    <div><small>IMA = length ÷ height</small><b id="s5ima"></b></div>
+    <div><small>Push needed</small><b class="c-in" id="s5f"></b></div>
+    <div><small>AMA = 600 N ÷ push</small><b id="s5ama"></b></div>
+    <div><small>Efficiency</small><b class="c-mv" id="s5eff"></b></div>
+  </div>
+  <p class="say" id="s5say"></p>
+</section>
+
+<!-- ===================== PRACTICE ===================== -->
+<section class="page" data-view="practice" data-title="Work or no work?" data-key="p1">
+  <h2>Work or no work?</h2>
+  <p class="lead">Read each situation. Is work done on the object?</p>
+  <div class="quiz" id="p1"></div>
+</section>
+<section class="page" data-view="practice" data-title="Name the machine" data-key="p2">
+  <h2>Name the machine</h2>
+  <p class="lead">Which simple machine is it?</p>
+  <div class="quiz" id="p2"></div>
+</section>
+<section class="page" data-view="practice" data-title="Lever classes" data-key="p3">
+  <h2>Which class of lever?</h2>
+  <p class="lead">Think: what is in the middle – the fulcrum, the load, or your force?</p>
+  <div class="quiz" id="p3"></div>
+</section>
+<section class="page" data-view="practice" data-title="Math practice" data-key="p4">
+  <h2>Math practice</h2>
+  <p class="lead">New numbers every time. Type your answer (only the number). Get 8 right to finish.</p>
+  <div class="qmeta"><span id="p4type"></span><span id="p4score"></span></div>
+  <div class="bar"><i id="p4bar"></i></div>
+  <div class="box">
+    <p class="q" id="p4q" style="font-size:19px;font-weight:600;margin:0"></p>
+    <div class="mathq"><input id="p4in" inputmode="decimal" autocomplete="off" aria-label="Your answer"><span id="p4unit" class="hand" style="font-size:20px"></span>
+      <button class="btn dark" id="p4check">Check</button><button class="btn" id="p4hint">Show steps</button><button class="btn" id="p4next">New question</button></div>
+    <div class="fb" id="p4fb"></div>
+    <div id="p4steps" class="note" style="display:none"></div>
+  </div>
+</section>
+<section class="page" data-view="practice" data-title="Textbook check" data-key="p5">
+  <h2>Textbook check</h2>
+  <p class="lead">These questions come from the section reviews in Chapter 14, in easy words.</p>
+  <div class="quiz" id="p5"></div>
+  <h3>Think and explain</h3>
+  <p>Say your answer out loud or write it. Then open to compare.</p>
+  <details><summary>When you swing a baseball bat, the end of the bat moves farther than your hands. Why is this useful?</summary>The bat is a third-class lever. The end moves a long distance in the same time, so it moves very fast. A fast bat hits the ball hard and far.</details>
+  <details><summary>An advert says a new wrench needs less force to turn a bolt. What must be true about the input distance?</summary>The input distance must be <b>bigger</b>. Less force always means you must move a longer distance (for example, a longer handle).</details>
+  <details><summary>How can you increase the work output of a machine?</summary>Put in more work (more input force or more input distance), or reduce friction so less work is wasted.</details>
+  <details><summary>You are an inventor in 1900. How could you make your bicycle more efficient?</summary>Reduce friction: oil the chain, use ball bearings in the wheels and pedals, use smooth tyres with the right air, and give the rider a streamlined position.</details>
+  <details><summary>Why might it be useful for a bicycle to have a mechanical advantage less than 1?</summary>With MA less than 1, the wheel moves farther than the pedals. You push harder, but you go faster – good for flat roads and racing.</details>
+  <p class="note">Answers here are suggested from the textbook. Check with your teacher.</p>
+</section>
+
+<!-- ===================== GAME ===================== -->
+<section class="page" data-view="game" data-title="Lift Crew">
+  <div class="gamehead"><h2>Lift Crew</h2><span class="stars" id="gStars" aria-label="Stars"></span></div>
+  <p class="lead">You work for a moving company. Each job has a heavy load. You are not strong enough to lift it alone, so choose a machine and set it up. Use <b>just enough</b> distance to get 3 stars.</p>
+  <div class="levels" id="gLevels"></div>
+  <div class="job">
+    <b id="gTitle" style="font-size:20px"></b>
+    <p id="gStory" style="margin:4px 0 0"></p>
+    <div class="facts" id="gFacts"></div>
+  </div>
+  <div class="row"><span>Machine:</span><div class="seg" id="gTools"></div></div>
+  <figure id="gFig"></figure>
+  <div class="ctrl"><label for="gSet" id="gSetL"></label><input type="range" id="gSet"><output id="gSetO"></output></div>
+  <div>
+    <small>Your force <b id="gF"></b> (you can do <span id="gStr"></span>)</small>
+    <div class="meter" id="gMeter"><i></i></div>
+    <small id="gLimitTxt"></small>
+    <div class="meter" id="gMeter2"><i style="background:var(--mv)"></i></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn dark" id="gGo">Lift it!</button><button class="btn" id="gHint">Hint</button><button class="btn" id="gNext" hidden>Next job</button></div>
+  <div class="fb" id="gFb"></div>
+</section>
+
+<div class="navbtns" id="navbtns"><button class="btn" id="prevBtn">Back</button><button class="btn dark" id="nextBtn">Next page</button></div>
+</main>
+</div>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=(n,d=2)=>{const r=Math.round(n*10**d)/10**d;return String(r)};
+const store={get(k,d){try{const v=localStorage.getItem('wpm_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('wpm_'+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- drawing ---------- */
+const C={in:'#2563A8',out:'#E07B22',mv:'#2F8F5B',ink:'#1D2B45',bad:'#C63D2F'};
+const DEFS='<defs>'+Object.entries(C).map(([k,c])=>`<marker id="ah-${k}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`).join('')+
+ '<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#8A96AB" stroke-width="2"/></pattern></defs>';
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${DEFS}</svg>`);
+const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
+const A=(x1,y1,x2,y2,k,w=4,dash)=>Math.hypot(x2-x1,y2-y1)<4?'':`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C[k]}" stroke-width="${w}" stroke-linecap="round" ${dash?'stroke-dasharray="7 6"':''} marker-end="url(#ah-${k})"/>`;
+const T=(x,y,s,k='ink',anc='middle',sz=17,extra='')=>`<text x="${x}" y="${y}" fill="${C[k]}" font-family="Kalam,cursive" font-size="${sz}" text-anchor="${anc}" ${extra}>${s}</text>`;
+const ground=(x1,x2,y)=>`<rect x="${x1}" y="${y}" width="${x2-x1}" height="10" fill="url(#hatch)"/><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${C.ink}" stroke-width="2.5"/>`;
+
+function suitcase(ang,F=60,stuck=false,small=false){
+  const r=ang*Math.PI/180, oy=70, hx0=232, hy0=96+oy, hl=46;
+  const hx=hx0+hl*Math.cos(r), hy=hy0-hl*Math.sin(r);
+  const L=small?60:30+F*0.8;
+  const fx=hx+L*Math.cos(r), fy=hy-L*Math.sin(r);
+  const ux=hx+L*Math.cos(r);
+  let b=ground(20,480,160+oy);
+  b+=`<rect x="140" y="${92+oy}" width="96" height="60" rx="9" fill="#F3D9A4" stroke="${C.ink}" stroke-width="2.5"/><line x1="140" y1="${112+oy}" x2="236" y2="${112+oy}" stroke="${C.ink}" stroke-width="1.5" opacity=".4"/><circle cx="156" cy="${154+oy}" r="6" fill="#fff" stroke="${C.ink}" stroke-width="2.5"/><circle cx="220" cy="${154+oy}" r="6" fill="#fff" stroke="${C.ink}" stroke-width="2.5"/>`;
+  b+=`<line x1="${hx0}" y1="${hy0}" x2="${hx}" y2="${hy}" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>`;
+  const fs=small?26:16, aw=small?7:5;
+  b+=A(hx,hy,fx,fy,'in',aw);
+  if(ang>0&&ang<90) b+=A(hx,hy,ux,hy,'in',aw-2,true)+T((hx+ux)/2+(small?40:0),hy+(small?30:20),'useful part','in','middle',fs-1);
+  b+=T(fx+8,Math.max(fy+6,24),'your pull','in','start',fs);
+  if(stuck) b+=`<path d="M175 ${178+oy} l30 18 M205 ${178+oy} l-30 18" stroke="${C.bad}" stroke-width="4"/>`+T(215,195+oy,'does not move','bad','start',fs);
+  else b+=A(150,186+oy,270,186+oy,'mv',aw-1)+T(282,194+oy,'moves','mv','start',fs);
+  return S(500,275,b);
+}
+function lifter(){
+  let b=ground(40,380,196);
+  b+=`<g stroke="${C.ink}" stroke-width="5" stroke-linecap="round" fill="none"><circle cx="200" cy="74" r="15" fill="#fff"/><line x1="200" y1="89" x2="200" y2="145"/><line x1="200" y1="145" x2="180" y2="194"/><line x1="200" y1="145" x2="220" y2="194"/><polyline points="170,40 182,70 200,100 218,70 230,40"/></g>`;
+  b+=`<line x1="100" y1="38" x2="300" y2="38" stroke="${C.ink}" stroke-width="6"/><rect x="104" y="18" width="16" height="40" rx="3" fill="#56627A"/><rect x="280" y="18" width="16" height="40" rx="3" fill="#56627A"/>`;
+  b+=A(330,80,330,30,'in',5)+T(338,70,'force up','in','start',16);
+  b+=`<circle cx="70" cy="110" r="22" fill="#fff" stroke="${C.bad}" stroke-width="3"/><line x1="55" y1="125" x2="85" y2="95" stroke="${C.bad}" stroke-width="3"/>`+T(70,150,'no movement','bad','middle',16);
+  return S(420,210,b);
+}
+function lever(cls,inA,outA,opts={}){
+  const load=opts.load||600;
+  let pL,pF,pE,tot;
+  if(cls==1){pL=0;pF=outA;pE=outA+inA;tot=inA+outA}
+  else if(cls==2){pF=0;pL=outA;pE=inA;tot=Math.max(inA,outA)}
+  else {pF=0;pE=inA;pL=outA;tot=Math.max(inA,outA)}
+  const x0=60,s=430/tot,X=p=>x0+p*s, by=110;
+  const xL=X(pL),xF=X(pF),xE=X(pE);
+  const Fin=load*outA/inA;
+  let b=ground(20,560,152);
+  b+=`<rect x="${x0-14}" y="${by-6}" width="${tot*s+28}" height="12" rx="5" fill="#C98B4F" stroke="${C.ink}" stroke-width="2.5"/>`;
+  b+=`<polygon points="${xF},${by+6} ${xF-18},152 ${xF+18},152" fill="#AEB8C7" stroke="${C.ink}" stroke-width="2.5"/>`;
+  b+=`<rect x="${xL-24}" y="${by-44}" width="48" height="38" rx="4" fill="#D8E2EE" stroke="${C.ink}" stroke-width="2.5"/>`+T(xL,by-20,'load','ink','middle',15);
+  b+=A(xL,by-48,xL,by-84,'out',4)+T(xL+8,by-74,opts.noNum?'output':fmt(load,0)+' N','out','start',15);
+  const len=Math.max(24,Math.min(80,24+56*Fin/load/2));
+  if(cls==1) b+=A(xE,by-12-len,xE,by-10,'in',5)+T(xE-6,by-18-len,opts.noNum?'input':fmt(Fin,0)+' N','in','end',15);
+  else b+=A(xE,by-8,xE,by-8-len,'in',5)+T(xE+8,by-len,opts.noNum?'input':fmt(Fin,0)+' N','in','start',15);
+  const tick=(x,y,k)=>`<line x1="${x}" y1="${y-6}" x2="${x}" y2="${y+6}" stroke="${C[k]}" stroke-width="2.5"/>`;
+  const yi=186,yo=204;
+  b+=`<line x1="${xF}" y1="${yi}" x2="${xE}" y2="${yi}" stroke="${C.in}" stroke-width="2.5"/>${tick(xF,yi,'in')}${tick(xE,yi,'in')}`+T((xF+xE)/2,yi-6,'input arm','in','middle',14);
+  b+=`<line x1="${xF}" y1="${yo}" x2="${xL}" y2="${yo}" stroke="${C.out}" stroke-width="2.5"/>${tick(xF,yo,'out')}${tick(xL,yo,'out')}`+T((xF+xL)/2,yo+18,'output arm','out','middle',14);
+  b+=T(xF+22,147,'fulcrum','ink','start',14);
+  return S(580,232,b);
+}
+function pulley(n,opts={}){
+  const lift=opts.lift||0;
+  let b=`<rect x="20" y="8" width="320" height="12" fill="url(#hatch)"/><line x1="20" y1="20" x2="340" y2="20" stroke="${C.ink}" stroke-width="2.5"/>`;
+  const rope=(x1,y1,x2,y2,k='ink')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${k=='ink'?'#7A5A3A':C[k]}" stroke-width="3.5"/>`;
+  const wheel=(x,y,r=20)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${C.ink}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="4" fill="${C.ink}"/>`;
+  const num=(x,y,i)=>`<circle cx="${x}" cy="${y}" r="10" fill="${C.out}"/>`+`<text x="${x}" y="${y+5}" fill="#fff" font-family="Lexend" font-size="13" font-weight="700" text-anchor="middle">${i}</text>`;
+  if(n==1){
+    const ly=200-lift;
+    b+=rope(180,20,180,40)+rope(158,62,158,ly)+rope(202,62,202,150+lift);
+    b+=`<path d="M158 62 A22 22 0 0 1 202 62" fill="none" stroke="#7A5A3A" stroke-width="3.5"/>`+wheel(180,62,22);
+    b+=`<rect x="126" y="${ly}" width="64" height="50" rx="4" fill="#D8E2EE" stroke="${C.ink}" stroke-width="2.5"/>`+T(158,ly+31,'load','ink','middle',15);
+    b+=num(140,130-lift/2,1);
+    b+=`<circle cx="202" cy="${158+lift}" r="9" fill="#F2C9A0" stroke="${C.ink}" stroke-width="2"/>`+A(222,150+lift,222,205+lift,'in',5)+T(230,190+lift,'pull','in','start',16);
+    return `<svg viewBox="100 0 220 290" role="img">${b}</svg>`;
+  }
+  const top=n>=3, by=180-lift, sp=30, xs=[...Array(n)].map((_,i)=>180-(n-1)*sp/2+i*sp);
+  const minx=xs[0]-14,maxx=xs[n-1]+14;
+  if(top){b+=rope(180,20,180,40)+`<rect x="${minx}" y="40" width="${maxx-minx}" height="34" rx="16" fill="#EEF2F7" stroke="${C.ink}" stroke-width="3"/>`+`<circle cx="180" cy="57" r="4" fill="${C.ink}"/>`}
+  xs.forEach((x,i)=>{
+    let y1=top?74:20;
+    if(!top&&i==n-1){ // n==2 : free end goes up to hand
+      b+=rope(x,by,x,60)+`<circle cx="${x}" cy="56" r="9" fill="#F2C9A0" stroke="${C.ink}" stroke-width="2"/>`+A(x+22,90,x+22,36,'in',5)+T(x+30,70,'pull up','in','start',16);
+    } else b+=rope(x,y1,x,by);
+    b+=num(x,(y1+by)/2+(i%2?14:-6),i+1);
+  });
+  b+=`<rect x="${minx}" y="${by}" width="${maxx-minx}" height="30" rx="14" fill="#EEF2F7" stroke="${C.ink}" stroke-width="3"/><circle cx="180" cy="${by+15}" r="4" fill="${C.ink}"/>`;
+  b+=rope(180,by+30,180,by+44)+`<rect x="148" y="${by+44}" width="64" height="46" rx="4" fill="#D8E2EE" stroke="${C.ink}" stroke-width="2.5"/>`+T(180,by+73,'load','ink','middle',15);
+  if(top){const fx=maxx+10;b+=rope(maxx-4,52,fx,60)+rope(fx,60,fx,170)+`<circle cx="${fx}" cy="174" r="9" fill="#F2C9A0" stroke="${C.ink}" stroke-width="2"/>`+A(fx+22,160,fx+22,215,'in',5)+T(fx+30,200,'pull','in','start',16)}
+  return `<svg viewBox="100 0 220 290" role="img">${b}</svg>`;
+}
+function ramp(L,h,opts={}){
+  const hor=Math.sqrt(Math.max(L*L-h*h,0.01));
+  const s=Math.min(430/hor,150/h), x0=50, y0=200, xt=x0+hor*s, yt=y0-h*s;
+  const surf=opts.surface??1, sc=['#9FD3F0','#C98B4F','#B24A4A'][surf];
+  let b=ground(20,520,y0);
+  b+=`<polygon points="${x0},${y0} ${xt},${yt} ${xt},${y0}" fill="#F1E6D2" stroke="${C.ink}" stroke-width="2.5"/>`;
+  b+=`<line x1="${x0}" y1="${y0}" x2="${xt}" y2="${yt}" stroke="${sc}" stroke-width="6" stroke-linecap="round"/>`;
+  b+=`<rect x="${xt}" y="${yt}" width="50" height="${y0-yt}" fill="#DCE3EC" stroke="${C.ink}" stroke-width="2"/>`;
+  const ang=Math.atan2(h*s,hor*s), t=opts.t??0.45, bx=x0+(xt-x0)*t, byy=y0-(y0-yt)*t, deg=-ang*180/Math.PI;
+  b+=`<g transform="translate(${bx},${byy}) rotate(${deg})"><rect x="-20" y="-38" width="40" height="36" rx="3" fill="#F3D9A4" stroke="${C.ink}" stroke-width="2.5"/>${A(24,-20,24+(opts.flen||50),-20,'in',5)}</g>`;
+  const mx=(x0+xt)/2, my=(y0+yt)/2;
+  b+=T(mx,my,'length '+fmt(L)+' m','in','middle',16,`transform="rotate(${deg} ${mx} ${my})" dy="28"`);
+  b+=`<line x1="${xt+8}" y1="${y0}" x2="${xt+8}" y2="${yt}" stroke="${C.out}" stroke-width="2.5" stroke-dasharray="5 4"/>`+T(xt+58,(y0+yt)/2+6,'height '+fmt(h)+' m','out','start',16);
+  return S(640,225,b);
+}
+function wheelFig(){
+  let b=`<circle cx="150" cy="110" r="80" fill="#F4F7FB" stroke="${C.ink}" stroke-width="3"/><circle cx="150" cy="110" r="24" fill="#D8E2EE" stroke="${C.ink}" stroke-width="3"/><circle cx="150" cy="110" r="4" fill="${C.ink}"/>`;
+  b+=`<line x1="150" y1="110" x2="150" y2="30" stroke="${C.in}" stroke-width="2" stroke-dasharray="4 4"/><line x1="150" y1="110" x2="174" y2="110" stroke="${C.out}" stroke-width="2"/>`;
+  b+=A(150,30,215,30,'in',5)+T(220,36,'input on wheel','in','start',15);
+  b+=A(150,86,182,86,'out',4)+T(196,112,'output on axle','out','start',15);
+  b+=T(150,214,'big radius ÷ small radius','ink','middle',16);
+  return S(330,225,b);
+}
+function wedgeFig(){
+  let b=`<rect x="40" y="110" width="260" height="90" rx="10" fill="#E2C59A" stroke="${C.ink}" stroke-width="2.5"/><path d="M170 110 L170 200" stroke="${C.ink}" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  b+=`<polygon points="150,40 190,40 170,150" fill="#AEB8C7" stroke="${C.ink}" stroke-width="3"/>`;
+  b+=A(170,0+6,170,34,'in',5)+T(180,22,'input force','in','start',15);
+  b+=A(150,135,95,135,'out',4)+A(190,135,245,135,'out',4)+T(170,190,'wood pushed apart','out','middle',15);
+  return S(340,210,b);
+}
+function screwFig(){
+  let b=`<rect x="70" y="30" width="60" height="150" rx="6" fill="#E4E9F0" stroke="${C.ink}" stroke-width="3"/>`;
+  for(let y=40;y<175;y+=18) b+=`<line x1="70" y1="${y+10}" x2="130" y2="${y}" stroke="${C.ink}" stroke-width="3"/>`;
+  b+=`<polygon points="70,180 100,205 130,180" fill="#E4E9F0" stroke="${C.ink}" stroke-width="3"/>`;
+  b+=`<polygon points="190,180 310,180 310,80" fill="#F1E6D2" stroke="${C.ink}" stroke-width="2.5"/>`+T(250,205,'unwrap it = a ramp','ink','middle',16);
+  b+=T(100,22,'threads','out','middle',15);
+  return S(340,215,b);
+}
+const FIG={lifter,case0:()=>suitcase(0,60,false,true),case40:()=>suitcase(40,60,false,true),case90:()=>suitcase(90,60,false,true),
+ lev1:()=>lever(1,1.6,0.6,{noNum:1}),lev2:()=>lever(2,1.8,0.6,{noNum:1}),lev3:()=>lever(3,0.6,1.8,{noNum:1}),
+ wheel:wheelFig,ramp:()=>ramp(6,1,{flen:40}),wedge:wedgeFig,screw:screwFig,pul1:()=>pulley(1),pul2:()=>pulley(2),pul4:()=>pulley(4)};
+$$('[data-fig]').forEach(f=>f.insertAdjacentHTML('afterbegin',FIG[f.dataset.fig]()));
+
+/* ---------- navigation ---------- */
+const pages=$$('.page');
+let view=store.get('view','learn'), cur={learn:0,lab:0,practice:0,game:0, ...store.get('cur',{})};
+const done=store.get('done',{});
+function vp(){return pages.filter(p=>p.dataset.view==view)}
+function render(){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.view==view));
+  const list=vp(); cur[view]=Math.min(cur[view],list.length-1);
+  pages.forEach(p=>p.classList.remove('on')); list[cur[view]].classList.add('on');
+  $('#toc').innerHTML=list.map((p,i)=>`<li><button data-i="${i}" ${i==cur[view]?'aria-current="true"':''}><span class="n">${i+1}</span>${p.dataset.title}${p.dataset.key&&done[p.dataset.key]?'<span class="tick" title="done">✓</span>':''}</button></li>`).join('');
+  $('#prevBtn').disabled=cur[view]==0;
+  const last=cur[view]==list.length-1;
+  const nextView={learn:'lab',lab:'practice',practice:'game'}[view];
+  $('#nextBtn').textContent=last?(nextView?'Go to '+{lab:'Try it',practice:'Practice',game:'Game'}[nextView]:'Back to start'):'Next page';
+  $('#navbtns').style.display='';
+  store.set('view',view);store.set('cur',cur);
+}
+$$('.tab').forEach(t=>t.onclick=()=>{view=t.dataset.view;render();scrollTo(0,0)});
+$('#toc').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur[view]=+b.dataset.i;render();scrollTo(0,0)};
+$('#prevBtn').onclick=()=>{cur[view]--;render();scrollTo(0,0)};
+$('#nextBtn').onclick=()=>{const list=vp();if(cur[view]<list.length-1)cur[view]++;else{view={learn:'lab',lab:'practice',practice:'game',game:'learn'}[view];cur[view]=0}render();scrollTo(0,0)};
+function markDone(k){done[k]=true;store.set('done',done);render()}
+
+/* ---------- hero ---------- */
+function hero(){
+  const L=+$('#heroL').value, F=600/L;
+  $('#heroLo').textContent=fmt(L)+' m';
+  $('#heroFig').innerHTML=ramp(L,1,{flen:20+F/6});
+  $('#heroF').textContent=fmt(F,0)+' N'; $('#heroD').textContent=fmt(L)+' m'; $('#heroW').textContent='600 J';
+  $('#heroSay').textContent=L<=2?'Short ramp: short distance, but a big push.':L>=5?'Long ramp: a small push, but you walk a long way. The work is still 600 J!':'Longer ramp → smaller push. Look at the work: it stays the same.';
+}
+$('#heroL').oninput=hero;hero();
+
+/* ---------- word bank ---------- */
+const WORDS=[
+ ['work','A force moves an object in the direction of the force.','công (cơ học)'],
+ ['joule (J)','The unit of work. 1 J = 1 N × 1 m.','jun'],
+ ['power','How fast work is done.','công suất'],
+ ['watt (W)','The unit of power. 1 W = 1 J each second.','oát'],
+ ['horsepower (hp)','Another unit of power. 1 hp ≈ 746 W.','mã lực'],
+ ['machine','A tool that changes a force: its size, direction or distance.','máy (cơ đơn giản)'],
+ ['input force','The force you put on a machine.','lực tác dụng vào máy'],
+ ['output force','The force the machine puts on the object.','lực máy tác dụng lên vật'],
+ ['input distance','How far your force moves.','quãng đường của lực tác dụng'],
+ ['output distance','How far the machine moves the object.','quãng đường vật di chuyển'],
+ ['work input','Input force × input distance.','công đầu vào'],
+ ['work output','Output force × output distance.','công đầu ra (công có ích)'],
+ ['friction','A force that works against movement. It wastes some work.','lực ma sát'],
+ ['mechanical advantage','How many times a machine makes your force bigger.','lợi thế cơ học'],
+ ['actual MA (AMA)','Output force ÷ input force. Measured, with friction.','lợi thế cơ học thực tế'],
+ ['ideal MA (IMA)','Input distance ÷ output distance. With no friction.','lợi thế cơ học lí tưởng'],
+ ['efficiency','How much of the work input becomes work output, in %.','hiệu suất'],
+ ['lever','A stiff bar that turns around a fixed point.','đòn bẩy'],
+ ['fulcrum','The fixed point a lever turns around.','điểm tựa'],
+ ['input arm','From the fulcrum to the input force.','cánh tay đòn lực tác dụng'],
+ ['output arm','From the fulcrum to the output force.','cánh tay đòn lực cản'],
+ ['wheel and axle','A big wheel and a small axle that turn together.','bánh xe và trục'],
+ ['inclined plane','A ramp: a sloping surface.','mặt phẳng nghiêng'],
+ ['wedge','A V-shape that pushes things apart.','cái nêm'],
+ ['screw','An inclined plane wrapped around a cylinder.','đinh vít'],
+ ['pulley','A rope in the groove of a wheel.','ròng rọc'],
+ ['compound machine','Two or more simple machines working together.','máy phức hợp'],
+];
+$('#words').innerHTML=WORDS.map(([w,m,v])=>`<div class="word"><b>${w}</b><button class="spk" aria-label="Listen: ${w}" data-say="${w.replace(/\(.*\)/,'')}">🔊</button><p>${m}</p><span class="vi">${v}</span></div>`).join('');
+$('#words').onclick=e=>{const b=e.target.closest('.spk');if(!b||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)};
+$('#viToggle').onclick=e=>{const on=document.body.classList.toggle('show-vi');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Hide Vietnamese':'Show Vietnamese'};
+
+/* ---------- segmented controls ---------- */
+function seg(id,cb){const el=$(id);el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));cb(b.dataset.v)};return ()=>el.querySelector('[aria-pressed=true]').dataset.v}
+
+/* ---------- sim 1 work ---------- */
+function s1(){
+  const a=+$('#s1a').value,F=+$('#s1f').value,d=+$('#s1d').value,st=$('#s1stuck').checked;
+  $('#s1ao').textContent=a+'°';$('#s1fo').textContent=F+' N';$('#s1do').textContent=d+' m';
+  const u=F*Math.cos(a*Math.PI/180), W=st?0:u*d;
+  $('#s1fig').innerHTML=suitcase(a,F,st);
+  $('#s1u').textContent=a==90?'0 N':fmt(u,0)+' N';$('#s1w').textContent=fmt(W,0)+' J';
+  $('#s1say').textContent=st?'The suitcase does not move, so no work is done – even with a big force.':a==0?'All of your force points the way the suitcase moves. All of it does work.':a==90?'Your force points straight up, but the suitcase moves sideways. No work is done on it.':`Only the part of your force along the ground (about ${fmt(u,0)} N) does work: ${fmt(u,0)} N × ${d} m ≈ ${fmt(W,0)} J.`;
+}
+['#s1a','#s1f','#s1d','#s1stuck'].forEach(i=>$(i).oninput=s1);s1();
+
+/* ---------- sim 2 power ---------- */
+function s2draw(lift){
+  const h=+$('#s2h').value, sy=190-h*70;
+  let b=ground(20,500,190)+`<rect x="300" y="${sy}" width="160" height="10" fill="#C98B4F" stroke="${C.ink}" stroke-width="2"/><line x1="450" y1="${sy+10}" x2="450" y2="190" stroke="${C.ink}" stroke-width="4"/>`;
+  b+=`<g class="lift" style="transform:translate(${lift?200:0}px,${lift?-(190-sy):0}px)"><rect x="120" y="150" width="50" height="40" rx="3" fill="#F3D9A4" stroke="${C.ink}" stroke-width="2.5"/>`+T(145,175,$('#s2f').value+' N','ink','middle',14)+`</g>`;
+  b+=`<line x1="490" y1="190" x2="490" y2="${sy}" stroke="${C.out}" stroke-width="2.5" stroke-dasharray="5 4"/>`+T(484,(190+sy)/2,fmt(h)+' m','out','end',15);
+  $('#s2fig').innerHTML=S(520,210,b);
+}
+function s2(){
+  const F=+$('#s2f').value,h=+$('#s2h').value,t=+$('#s2t').value,W=F*h,P=W/t;
+  $('#s2fo').textContent=F+' N';$('#s2ho').textContent=fmt(h,1)+' m';$('#s2to').textContent=fmt(t,1)+' s';
+  $('#s2w').textContent=fmt(W,0)+' J';$('#s2p').textContent=fmt(P,1)+' W';$('#s2hp').textContent=fmt(P/746,3)+' hp';
+  $('#s2say').textContent=`${fmt(W,0)} J ÷ ${fmt(t,1)} s = ${fmt(P,1)} W. That is like ${fmt(P/40,1)} light bulbs of 40 W. ${t<=1.5?'Fast lifting – lots of power!':t>=6?'Slow lifting – the same work, but less power.':''}`;
+  s2draw(false);
+}
+['#s2f','#s2h','#s2t'].forEach(i=>$(i).oninput=s2);s2();
+$('#s2go').onclick=()=>{s2draw(false);const g=$('#s2fig .lift');g.style.transitionDuration=$('#s2t').value+'s';requestAnimationFrame(()=>requestAnimationFrame(()=>{const h=+$('#s2h').value;g.style.transform=`translate(200px,${-h*70}px)`}))};
+
+/* ---------- sim 3 lever ---------- */
+let s3c=1;
+function s3(){
+  const i=$('#s3in'),o=$('#s3out');
+  // enforce class rules
+  if(s3c==2&&+i.value<=+o.value) i.value=Math.min(2,+o.value+0.1).toFixed(1);
+  if(s3c==2&&+i.value<=+o.value) o.value=(+i.value-0.1).toFixed(1);
+  if(s3c==3&&+o.value<=+i.value) o.value=Math.min(2,+i.value+0.1).toFixed(1);
+  if(s3c==3&&+o.value<=+i.value) i.value=(+o.value-0.1).toFixed(1);
+  const inA=+i.value,outA=+o.value,ima=inA/outA,F=600/ima;
+  $('#s3ino').textContent=fmt(inA,1)+' m';$('#s3outo').textContent=fmt(outA,1)+' m';
+  $('#s3fig').innerHTML=lever(s3c,inA,outA);
+  $('#s3ima').textContent=fmt(ima);$('#s3fin').textContent=fmt(F,0)+' N';
+  const kind=ima>1.001?'bigger than 1, so you need less force than the load.':ima<0.999?'less than 1, so you need more force than the load – but the load moves farther and faster.':'equal to 1: same force, new direction.';
+  const rule={1:'1st class: the fulcrum is in the middle.',2:'2nd class: the load is in the middle. Input arm is always longer, so IMA is always more than 1.',3:'3rd class: your force is in the middle. Output arm is always longer, so IMA is always less than 1.'}[s3c];
+  $('#s3say').textContent=rule+' IMA = '+fmt(inA,1)+' ÷ '+fmt(outA,1)+' = '+fmt(ima)+'. That is '+kind;
+}
+seg('#s3cls',v=>{s3c=+v;if(s3c==2){$('#s3in').value=1.6;$('#s3out').value=0.6}if(s3c==3){$('#s3in').value=0.5;$('#s3out').value=1.6}if(s3c==1){$('#s3in').value=1.2;$('#s3out').value=0.4}s3()});
+['#s3in','#s3out'].forEach(i=>$(i).oninput=s3);s3();
+
+/* ---------- sim 4 pulley ---------- */
+function s4(n){n=+n;$('#s4fig').innerHTML=pulley(n);
+  $('#s4ima').textContent=n;$('#s4f').textContent=fmt(400/n,0)+' N';$('#s4d').textContent=n+' m';$('#s4w').textContent='400 J';
+  $('#s4say').textContent=n==1?'A fixed pulley does not make the force smaller. It changes the direction: you pull down, the load goes up.':`${n} ropes hold the load, so each rope carries ${fmt(400/n,0)} N. Your force is ${n} times smaller, but you pull ${n} m of rope to lift the load 1 m. The work stays 400 J.`;
+}
+seg('#s4n',s4);s4(1);
+
+/* ---------- sim 5 ramp ---------- */
+let s5s=0; const MU=[0.03,0.2,0.45], SN=['ice','wood','carpet'];
+function s5(){
+  const Li=$('#s5L'),hi=$('#s5h');
+  if(+hi.value>=+Li.value) hi.value=(+Li.value-0.1).toFixed(1);
+  const L=+Li.value,h=+hi.value,W=600,cos=Math.sqrt(L*L-h*h)/L;
+  const Fi=W*h/L, Ff=MU[s5s]*W*cos, F=Fi+Ff, ima=L/h, ama=W/F, eff=W*h/(F*L)*100;
+  $('#s5Lo').textContent=fmt(L)+' m';$('#s5ho').textContent=fmt(h,1)+' m';
+  $('#s5fig').innerHTML=ramp(L,h,{surface:s5s,flen:20+F/6});
+  $('#s5ima').textContent=fmt(ima);$('#s5f').textContent=fmt(F,0)+' N';$('#s5ama').textContent=fmt(ama);$('#s5eff').textContent=fmt(eff,0)+'%';
+  $('#s5say').textContent=`With no friction you would need only ${fmt(Fi,0)} N. On ${SN[s5s]}, friction adds about ${fmt(Ff,0)} N. That is why AMA (${fmt(ama)}) is less than IMA (${fmt(ima)}), and efficiency is ${fmt(eff,0)}%, not 100%.`;
+}
+seg('#s5s',v=>{s5s=+v;s5()});['#s5L','#s5h'].forEach(i=>$(i).oninput=s5);s5();
+
+/* ---------- quiz builder ---------- */
+function quiz(el,key,items,opt={}){
+  let i=0,score=0,order;
+  function start(){order=opt.noShuffle?items:shuffle(items);i=0;score=0;show()}
+  function show(){
+    if(i>=order.length){
+      el.innerHTML=`<div class="box end"><div class="big">${score} / ${order.length}</div><p>${score==order.length?'Perfect! You really know this.':score>=order.length*.7?'Well done! Look again at the ones you missed.':'Good try. Read the Learn pages again, then try once more.'}</p><button class="btn dark">Try again</button></div>`;
+      el.querySelector('button').onclick=start; if(score>=order.length*.7) markDone(key); return;
+    }
+    const it=order[i], opts=it.o||opt.o, idx=opts.map((_,k)=>k), sh=it.o&&!opt.keepOrder?shuffle(idx):idx;
+    el.innerHTML=`<div class="qmeta"><span>Question ${i+1} of ${order.length}</span><span>Score: ${score}</span></div><div class="bar"><i style="width:${i/order.length*100}%"></i></div>
+      <div class="box">${it.icon?`<p class="scene">${it.icon}</p>`:''}<p class="q">${it.q}</p><div class="opts ${opts.length<=3||opt.inline?'inline':''}">${sh.map(k=>`<button class="opt" data-k="${k}">${opts[k]}</button>`).join('')}</div><div class="fb"></div>
+      <div class="row" style="margin-top:12px"><button class="btn dark nx" hidden>${i==order.length-1?'See my score':'Next question'}</button></div></div>`;
+    const fb=el.querySelector('.fb'), nx=el.querySelector('.nx');
+    el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.k, ok=k==it.a;
+      el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k==it.a)x.classList.add('right')});
+      if(!ok)b.classList.add('wrong'); else score++;
+      fb.className='fb show '+(ok?'good':'bad'); fb.innerHTML=(ok?'<b>Yes!</b> ':'<b>Not quite.</b> ')+it.why;
+      nx.hidden=false; nx.focus();
+    });
+    nx.onclick=()=>{i++;show()};
+  }
+  start();
+}
+const WO=['Work','No work'];
+quiz($('#p1'),'p1',[
+ {q:'You push a wall hard. The wall does not move.',a:1,why:'There is a force but no movement.'},
+ {q:'You lift a box from the floor onto a table.',a:0,why:'Your force is up and the box moves up.'},
+ {q:'You hold a heavy bag and stand still for one minute.',a:1,why:'The bag does not move, so no work is done – even if you get tired.'},
+ {q:'You pull a toy cart and it rolls forward.',a:0,why:'Your pull and the movement go the same way.'},
+ {q:'You carry a book and walk across a flat room. (Think about your lifting force.)',a:1,why:'Your force is up, the book moves sideways. They are not in the same direction.'},
+ {q:'A desk holds up a computer.',a:1,why:'The desk pushes up, but the computer does not move.'},
+ {q:'You kick a football and it flies away.',a:0,why:'Your foot pushes the ball and the ball moves.'},
+ {q:'You think very hard about a math problem.',a:1,why:'In science, work needs a force that moves an object.'},
+ {q:'A crane lifts a car up 10 m.',a:0,why:'The crane’s force is up and the car moves up.'},
+],{o:WO,inline:true});
+const MACH=['lever','wheel and axle','inclined plane','wedge','screw','pulley'];
+quiz($('#p2'),'p2',[
+ {icon:'🔪',q:'A knife cutting bread',a:3,why:'A sharp blade is a V-shape. It pushes the bread apart.'},
+ {icon:'♿',q:'A wheelchair ramp at a school door',a:2,why:'A ramp is a sloping surface.'},
+ {icon:'🚩',q:'The wheel at the top of a flagpole',a:5,why:'It is a fixed pulley: pull down, the flag goes up.'},
+ {icon:'⚖️',q:'A seesaw in the park',a:0,why:'A bar that turns around a fulcrum in the middle.'},
+ {icon:'🚗',q:'The steering wheel of a car',a:1,why:'A big wheel turns a thin shaft (axle).'},
+ {icon:'🫙',q:'The lid of a jar',a:4,why:'The lid has threads: an inclined plane around a cylinder.'},
+ {icon:'🪓',q:'An axe splitting wood',a:3,why:'The axe head is a V-shape that moves into the wood.'},
+ {icon:'🚪',q:'A round doorknob',a:1,why:'You turn the big knob; it turns the small shaft inside.'},
+ {icon:'🔩',q:'A bolt',a:4,why:'A bolt has threads around it.'},
+ {icon:'🛒',q:'A wheelbarrow (think about the handles)',a:0,why:'It is a 2nd-class lever. The wheel is the fulcrum.'},
+ {icon:'🤐',q:'A zipper',a:3,why:'Small wedges inside open and close the teeth.'},
+ {icon:'🏔️',q:'A long road that winds up a mountain',a:2,why:'The road is a long, gentle slope.'},
+],{o:MACH});
+const CL=['1st class','2nd class','3rd class'];
+quiz($('#p3'),'p3',[
+ {icon:'⚖️',q:'Seesaw – the fulcrum is in the middle.',a:0,why:'Fulcrum in the middle = 1st class.'},
+ {icon:'✂️',q:'Scissors – the pivot screw is between your fingers and the paper.',a:0,why:'The pivot (fulcrum) is in the middle = 1st class.'},
+ {icon:'🪛',q:'A screwdriver opening a paint can. The edge of the can is the fulcrum.',a:0,why:'Fulcrum between your hand and the lid = 1st class.'},
+ {icon:'🛒',q:'Wheelbarrow – wheel at one end, handles at the other, load in the middle.',a:1,why:'Load in the middle = 2nd class.'},
+ {icon:'🌰',q:'Nutcracker – hinge at one end, your hand at the other, nut in the middle.',a:1,why:'Load (nut) in the middle = 2nd class.'},
+ {icon:'🍾',q:'Bottle opener – it rests on the top of the cap, you lift the end, the cap edge is in between.',a:1,why:'Load in the middle = 2nd class.'},
+ {icon:'🧹',q:'Broom – one hand at the top stays still, the other hand pushes in the middle.',a:2,why:'Your force in the middle = 3rd class.'},
+ {icon:'⚾',q:'Baseball bat',a:2,why:'Your hands push near the end, the ball is hit far away = 3rd class.'},
+ {icon:'🏒',q:'Hockey stick',a:2,why:'3rd class: MA less than 1, but the end moves fast.'},
+],{o:CL,inline:true});
+quiz($('#p5'),'p5',[
+ {q:'For a force to do work on an object, the object must…',o:['move, and some of the force must point the way it moves','be very heavy','be pushed very hard','stay still'],a:0,why:'Work needs movement in the direction of the force.'},
+ {q:'A 25 N force lifts a plant from the floor to a shelf 1.5 m high. How much work is done?',o:['37.5 J','16.7 J','26.5 J','3.75 J'],a:0,why:'W = 25 N × 1.5 m = 37.5 J.'},
+ {q:'You do 100 J of work in 2 s. What is your power?',o:['50 W','200 W','102 W','98 W'],a:0,why:'P = 100 J ÷ 2 s = 50 W.'},
+ {q:'You lift a box 1.5 m with a force of 200 N in 1.0 s. What is the power?',o:['300 W','133 W','200 W','30 W'],a:0,why:'W = 200 × 1.5 = 300 J. P = 300 J ÷ 1.0 s = 300 W.'},
+ {q:'You lift a book 1.0 m with 15.0 N in 2.0 s. What is the power?',o:['7.5 W','30 W','15 W','17 W'],a:0,why:'W = 15 J. P = 15 J ÷ 2.0 s = 7.5 W.'},
+ {q:'You pull a suitcase with 10.0 N. It moves 0.5 m every second. What is the power?',o:['5 W','20 W','10.5 W','0.05 W'],a:0,why:'Each second: W = 10.0 N × 0.5 m = 5 J. So P = 5 J/s = 5 W.'},
+ {q:'You carry two bags upstairs. Is the work bigger if you carry them one at a time?',o:['No, the total work is the same','Yes, it is double','Yes, a little more','No, it is half'],a:0,why:'Same weight, same height, so the same total work. Only the time changes.'},
+ {q:'Two cars have the same weight. Car B has twice the power. They drive up the same mountain.',o:['B arrives first; both do the same work','B arrives first and does more work','A arrives first','They arrive together'],a:0,why:'Same weight and height = same work. More power = faster.'},
+ {q:'The work done BY a machine is…',o:['a little less than the work done ON it','more than the work done on it','always the same','zero'],a:0,why:'Some work is lost to friction.'},
+ {q:'A machine gives a bigger force than you put in. Its input distance is…',o:['bigger than the output distance','smaller than the output distance','the same','zero'],a:0,why:'Bigger force out means you must move a longer distance in.'},
+ {q:'A ramp is 3 m long and rises 0.5 m. What is the IMA?',o:['6','1.5','3.5','0.17'],a:0,why:'IMA = 3 ÷ 0.5 = 6.'},
+ {q:'A crowbar moves 0.50 m to lift a load 0.05 m. What is the IMA?',o:['10','0.1','25','5'],a:0,why:'IMA = 0.50 ÷ 0.05 = 10.'},
+ {q:'A machine has IMA = 2.5. The output distance is 1.0 m. What is the input distance?',o:['2.5 m','0.4 m','1.5 m','3.5 m'],a:0,why:'Input distance = IMA × output distance = 2.5 × 1.0 = 2.5 m.'},
+ {q:'A machine gives 5 N for every 1 N you put in. What is the AMA?',o:['5','1','0.2','6'],a:0,why:'AMA = 5 N ÷ 1 N = 5.'},
+ {q:'A machine uses 1000 J and gives 800 J of useful work. What is its efficiency?',o:['80%','125%','20%','8%'],a:0,why:'800 ÷ 1000 × 100% = 80%.'},
+ {q:'A machine has an efficiency of 40%. You put in 1000 J. What is the work output?',o:['400 J','40 J','2500 J','600 J'],a:0,why:'40% of 1000 J = 400 J.'},
+ {q:'A ramp is 4.0 m long. Its high end is 0.5 m up. What is the IMA?',o:['8','2','4.5','0.125'],a:0,why:'IMA = 4.0 ÷ 0.5 = 8.'},
+ {q:'Which class of lever ALWAYS has a mechanical advantage more than 1?',o:['2nd class','1st class','3rd class','all of them'],a:0,why:'In a 2nd-class lever, the input arm is always longer than the output arm.'},
+ {q:'Bicycle pedals move 0.25 m and the back wheel moves 1.0 m. What is the IMA?',o:['0.25','4','1.25','0.75'],a:0,why:'IMA = 0.25 ÷ 1.0 = 0.25.'},
+ {q:'A screw has threads far apart. What is the problem?',o:['You need a bigger force to turn it','You need more turns','It cannot go into wood','It has no IMA'],a:0,why:'Fewer turns, but a smaller IMA, so you need more force.'},
+ {q:'Why can no machine be 100% efficient?',o:['There is always some friction','Machines are too small','People are weak','Metal is heavy'],a:0,why:'Friction always wastes some of the work input.'},
+ {q:'Which one is NOT one of the six simple machines?',o:['engine','pulley','wedge','screw'],a:0,why:'The six are: lever, wheel and axle, inclined plane, wedge, screw, pulley.'},
+]);
+
+/* ---------- math practice ---------- */
+const pick=a=>a[Math.floor(Math.random()*a.length)], rnd=(a,b,s=1)=>a+s*Math.floor(Math.random()*((b-a)/s+1));
+const GEN=[
+ ()=>{const F=rnd(20,500,10),d=rnd(1,20)/2;return{t:'Work',q:`You push a cart with a force of ${F} N. It moves ${d} m. How much work do you do?`,a:F*d,u:'J',s:`W = F × d = ${F} N × ${d} m = ${fmt(F*d)} J`}},
+ ()=>{const t=pick([2,4,5,8,10]),P=rnd(10,150,5),W=P*t;return{t:'Power',q:`A motor does ${W} J of work in ${t} s. What is its power?`,a:P,u:'W',s:`P = W ÷ t = ${W} J ÷ ${t} s = ${P} W`}},
+ ()=>{const F=rnd(50,300,10),h=pick([1,1.5,2]),t=pick([1,2,4,5]);return{t:'Work + power',q:`You lift a box with ${F} N up ${h} m in ${t} s. What is your power?`,a:F*h/t,u:'W',s:`First W = ${F} × ${h} = ${fmt(F*h)} J. Then P = ${fmt(F*h)} J ÷ ${t} s = ${fmt(F*h/t)} W`}},
+ ()=>{const o=pick([0.2,0.25,0.5,1,2]),m=rnd(2,8),i=fmt(o*m);return{t:'IMA',q:`A ramp is ${i} m long and ${o} m high. What is its IMA?`,a:m,u:'',s:`IMA = length ÷ height = ${i} ÷ ${o} = ${m}`}},
+ ()=>{const fi=rnd(10,100,10),m=rnd(2,6);return{t:'AMA',q:`You push a machine with ${fi} N. The machine pushes with ${fi*m} N. What is the AMA?`,a:m,u:'',s:`AMA = output force ÷ input force = ${fi*m} ÷ ${fi} = ${m}`}},
+ ()=>{const wi=pick([200,400,500,800,1000,2000]),e=rnd(40,95,5),wo=wi*e/100;return{t:'Efficiency',q:`A machine gets ${wi} J of work input and gives ${fmt(wo)} J of work output. What is its efficiency?`,a:e,u:'%',s:`Efficiency = ${fmt(wo)} ÷ ${wi} × 100% = ${e}%`}},
+ ()=>{const n=rnd(2,6),f=rnd(20,120,10);return{t:'Pulley',q:`A pulley system has ${n} ropes holding a ${n*f} N load. How much force do you need (no friction)?`,a:f,u:'N',s:`IMA = ${n} (number of ropes). Force = ${n*f} N ÷ ${n} = ${f} N`}},
+ ()=>{const o=pick([0.2,0.25,0.5]),m=rnd(2,6),i=fmt(o*m),L=rnd(100,600,50);return{t:'Lever',q:`A lever has an input arm of ${i} m and an output arm of ${o} m. What is its IMA?`,a:m,u:'',s:`IMA = input arm ÷ output arm = ${i} ÷ ${o} = ${m}`}},
+];
+let pq,pScore=0,pTried=false;
+function p4new(){pq=pick(GEN)();pTried=false;$('#p4type').textContent=pq.t;$('#p4q').textContent=pq.q;$('#p4unit').textContent=pq.u;$('#p4in').value='';$('#p4fb').className='fb';$('#p4steps').style.display='none';$('#p4steps').textContent=pq.s;$('#p4score').textContent=`Correct: ${pScore} / 8`;$('#p4bar').style.width=Math.min(pScore,8)/8*100+'%'}
+function p4check(){
+  const v=parseFloat($('#p4in').value.replace(',','.'));const fb=$('#p4fb');
+  if(isNaN(v)){fb.className='fb show bad';fb.textContent='Type a number first.';return}
+  const ok=Math.abs(v-pq.a)<=Math.max(0.011,Math.abs(pq.a)*0.01);
+  if(ok){if(!pTried)pScore++;fb.className='fb show good';fb.innerHTML=`<b>Correct!</b> ${pq.s}`;$('#p4score').textContent=`Correct: ${pScore} / 8`;$('#p4bar').style.width=Math.min(pScore,8)/8*100+'%';if(pScore>=8)markDone('p4');pTried=true}
+  else{pTried=true;fb.className='fb show bad';fb.innerHTML='<b>Not yet.</b> Check the formula and try again, or press “Show steps”.'}
+}
+$('#p4check').onclick=p4check;$('#p4in').onkeydown=e=>{if(e.key=='Enter')p4check()};
+$('#p4hint').onclick=()=>{$('#p4steps').style.display='block';pTried=true};$('#p4next').onclick=p4new;p4new();
+
+/* ---------- game ---------- */
+const TOOLS={
+ ramp:{name:'Ramp',label:'Ramp length',min:1,max:12,step:0.5,u:'m',force:(j,v)=>j.load*j.h/v,dist:(j,v)=>v,lim:j=>j.tools.ramp,limTxt:'Ramp length',why:'Force = load × height ÷ length'},
+ pulley:{name:'Pulley',label:'Ropes holding the load',min:1,max:6,step:1,u:'',force:(j,v)=>j.load/v,dist:(j,v)=>v*j.h,lim:j=>j.tools.pulley,limTxt:'Rope you must pull',why:'Force = load ÷ number of ropes. Rope pulled = ropes × height'},
+ lever:{name:'Lever',label:'Input arm',min:0.2,max:4,step:0.1,u:'m',force:(j,v)=>j.load*j.out/v,dist:(j,v)=>v+j.out,lim:j=>j.tools.lever,limTxt:'Bar length (input + output arm)',why:'Force = load × output arm ÷ input arm'},
+};
+const LEVELS=[
+ {t:'The piano box',s:'Put an 800 N piano box into a truck. The truck floor is 1 m high. There is space for a ramp up to 6 m long.',load:800,h:1,str:300,tools:{ramp:6}},
+ {t:'Bricks for the roof',s:'Lift 1000 N of bricks up to a roof 3 m high. You have 15 m of rope to pull.',load:1000,h:3,str:300,tools:{pulley:15}},
+ {t:'The big rock',s:'Move a 900 N rock in the garden. The rock is 0.5 m from the fulcrum (output arm). Your iron bar is 2.5 m long.',load:900,h:0.2,out:0.5,str:250,tools:{lever:2.5}},
+ {t:'Flag day',s:'Raise a 50 N flag to the top of an 8 m pole. You stand on the ground. The pole has 10 m of rope.',load:50,h:8,str:100,tools:{pulley:10}},
+ {t:'The school door',s:'Help a friend in a wheelchair (900 N with the chair) go up 0.5 m to the door. You can push 100 N. The space is 8 m long.',load:900,h:0.5,str:100,tools:{ramp:8}},
+ {t:'The engine',s:'Lift a 2400 N car engine 2 m onto a stand. You can push or pull 400 N. Choose the right machine!',load:2400,h:2,str:400,tools:{ramp:10,pulley:14}},
+ {t:'The fridge',s:'Put a 1200 N fridge into a truck 1.2 m high. The street is narrow: a ramp can only be 4 m. The truck has a small crane with 6 m of rope.',load:1200,h:1.2,str:350,tools:{ramp:4,pulley:6}},
+ {t:'The boulder',s:'A 3000 N boulder blocks the road. Output arm 0.4 m. Your bar is 3 m long. You can push 500 N.',load:3000,h:0.2,out:0.4,str:500,tools:{lever:3}},
+];
+let gl=0,gt,gWon=store.get('gWon',{});
+function valid(j,tk,v){const T=TOOLS[tk];return T.force(j,v)<=j.str+1e-9&&T.dist(j,v)<=T.lim(j)+1e-9}
+function best(j,tk){const T=TOOLS[tk];for(let v=T.min;v<=T.max+1e-9;v=Math.round((v+T.step)*10)/10){if(valid(j,tk,v))return v}return null}
+function gLevels(){
+  const unlocked=Math.max(0,...Object.keys(gWon).map(Number).map(n=>n+1),0);
+  $('#gLevels').innerHTML=LEVELS.map((_,i)=>`<button ${i==gl?'aria-current="true"':''} class="${gWon[i]?'won':''}" ${i>unlocked?'disabled':''} aria-label="Job ${i+1}">${i+1}</button>`).join('');
+  const tot=Object.values(gWon).reduce((a,b)=>a+b,0);$('#gStars').textContent='★ '+tot+' / '+LEVELS.length*3;
+}
+$('#gLevels').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;gl=[...$('#gLevels').children].indexOf(b);gLoad()};
+function gLoad(){
+  const j=LEVELS[gl];gLevels();
+  $('#gTitle').textContent=`Job ${gl+1}: ${j.t}`;$('#gStory').textContent=j.s;
+  $('#gFacts').innerHTML=`<span>Load: ${j.load} N</span><span>${j.out?'Output arm: '+j.out+' m':'Height: '+j.h+' m'}</span><span>Your strength: ${j.str} N</span>`;
+  const tk=Object.keys(j.tools);
+  $('#gTools').innerHTML=tk.map((k,i)=>`<button data-v="${k}" aria-pressed="${i==0}">${TOOLS[k].name}</button>`).join('');
+  gt=tk[0];$('#gFb').className='fb';$('#gNext').hidden=true;gTool();
+}
+seg('#gTools',v=>{gt=v;$('#gFb').className='fb';gTool()});
+function gTool(){const T=TOOLS[gt],r=$('#gSet');r.min=T.min;r.max=T.max;r.step=T.step;r.value=T.min;$('#gSetL').textContent=T.label;gUpd()}
+function gScene(v,lifted){
+  const j=LEVELS[gl];
+  if(gt=='ramp'){const L=Math.max(v,j.h+0.1);return ramp(L,j.h,{surface:1,t:lifted?0.92:0.1,flen:20+TOOLS.ramp.force(j,v)/12})}
+  if(gt=='pulley')return pulley(v,{lift:lifted?60:0});
+  return lever(1,v,j.out,{load:j.load});
+}
+function gUpd(){
+  const j=LEVELS[gl],T=TOOLS[gt],v=+$('#gSet').value,F=T.force(j,v),D=T.dist(j,v),L=T.lim(j);
+  $('#gSetO').textContent=fmt(v,1)+(T.u?' '+T.u:'');
+  $('#gFig').innerHTML=gScene(v,false);
+  $('#gF').textContent=fmt(F,0)+' N';$('#gStr').textContent=j.str+' N';
+  const m=$('#gMeter');m.classList.toggle('over',F>j.str+1e-9);m.querySelector('i').style.width=Math.min(100,F/j.str*80)+'%';
+  $('#gLimitTxt').innerHTML=`${T.limTxt}: <b>${fmt(D,1)} m</b> (limit ${L} m)`;
+  const m2=$('#gMeter2');m2.querySelector('i').style.width=Math.min(100,D/L*80)+'%';m2.querySelector('i').style.background=D>L+1e-9?'var(--bad)':'var(--mv)';
+}
+$('#gSet').oninput=()=>{$('#gFb').className='fb';gUpd()};
+$('#gGo').onclick=()=>{
+  const j=LEVELS[gl],T=TOOLS[gt],v=+$('#gSet').value,F=T.force(j,v),D=T.dist(j,v),fb=$('#gFb');
+  if(F>j.str+1e-9){fb.className='fb show bad';fb.innerHTML=`<b>Too heavy!</b> You need ${fmt(F,0)} N, but you can only do ${j.str} N. Make the machine give you more help.`;return}
+  if(D>T.lim(j)+1e-9){fb.className='fb show bad';fb.innerHTML=`<b>Too long!</b> ${T.limTxt} is ${fmt(D,1)} m, but the limit is ${T.lim(j)} m.`;return}
+  const anyBest=Object.keys(j.tools).map(k=>best(j,k)).some(b=>b!=null);
+  const b=best(j,gt), stars=Math.abs(v-b)<1e-6?3:2;
+  gWon[gl]=Math.max(gWon[gl]||0,stars);store.set('gWon',gWon);
+  $('#gFig').innerHTML=gScene(v,false);
+  setTimeout(()=>{$('#gFig').innerHTML=gScene(v,true)},250);
+  fb.className='fb show good';
+  fb.innerHTML=`<b>Lifted! ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</b> Your force: ${fmt(F,0)} N. `+(stars==3?'Perfect setup: just enough help, no extra distance.':`It works, but you move more distance than you need. Try ${fmt(b,1)}${T.u?' '+T.u:''} for 3 stars.`);
+  gLevels();$('#gNext').hidden=gl>=LEVELS.length-1;
+  if(gl==LEVELS.length-1)fb.innerHTML+='<br>You finished all the jobs! Can you get 3 stars on every job?';
+};
+$('#gHint').onclick=()=>{const j=LEVELS[gl],fb=$('#gFb');const ok=Object.keys(j.tools).filter(k=>best(j,k)!=null);
+  fb.className='fb show tip';fb.innerHTML=`<b>Hint:</b> ${TOOLS[gt].why}. `+(ok.includes(gt)?'This machine can do the job.':`This machine can’t do this job within the limit. Try the ${TOOLS[ok[0]].name.toLowerCase()}.`)};
+$('#gNext').onclick=()=>{gl++;gLoad()};
+gLoad();
+
+render();
+</script>
+</body>
+</html>
